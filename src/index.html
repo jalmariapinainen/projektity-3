@@ -1,8 +1,116 @@
 <!DOCTYPE html>
+<html lang="fi">
 <head>
-    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harvinainen vastaus</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            display: grid;
+            place-items: start center;
+            padding: 24px;
+            background: #f3f0ff;
+            color: #242038;
+            font-family: system-ui, sans-serif;
+        }
+
+        main {
+            width: min(100%, 520px);
+            margin-top: 6vh;
+            padding: 40px;
+            border: 1px solid #e4defa;
+            border-radius: 20px;
+            background: #fff;
+            box-shadow: 0 16px 48px #3422671a;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: clamp(1.7rem, 6vw, 2.4rem);
+            line-height: 1.15;
+        }
+
+        #kysymykset {
+            min-height: 200px;
+        }
+
+        form {
+            display: flex;
+            gap: 10px;
+        }
+
+        input {
+            min-width: 0;
+            flex: 1;
+            padding: 13px 15px;
+            border: 1px solid #cfc8e3;
+            border-radius: 10px;
+            font: inherit;
+        }
+
+        input:focus {
+            outline: 3px solid #dcd3ff;
+            border-color: #7657dc;
+        }
+
+        button {
+            padding: 13px 18px;
+            border: 0;
+            border-radius: 10px;
+            background: #6845d4;
+            color: #fff;
+            font: inherit;
+            font-weight: 650;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #5233b5;
+        }
+
+        @media (max-width: 440px) {
+            main {
+                padding: 28px 22px;
+            }
+
+            #kysymykset {
+                min-height: 160px;
+            }
+
+            form {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
+    <main>
+        <h1>Vastaa mahdollisimman harvinainen vastaus</h1>
+        <section id="kysymykset" aria-label="Kysymykset"></section>
+        <form id="vastauslomake">
+            <input id="vastaus" name="vastaus" type="text" placeholder="Kirjoita vastauksesi..." aria-label="Vastauksesi" required>
+            <button type="submit">Lähetä vastaus</button>
+        </form>
+    </main>
+    <script>
+        const lomake = document.getElementById("vastauslomake");
+        const kentta = document.getElementById("vastaus");
 
+        lomake.addEventListener("submit", (tapahtuma) => {
+            tapahtuma.preventDefault();
+            if (!kentta.value.trim()) {
+                return;
+            }
+
+            kentta.value = "";
+            kentta.focus();
+        });
+    </script>
 </body>
 </html>
