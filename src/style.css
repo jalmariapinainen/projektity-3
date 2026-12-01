@@ -1,0 +1,245 @@
+:root {
+    --blue: #00eaff;
+    --purple: #a855f7;
+    --dark: #050713;
+    --panel: #101629;
+    --white: #ffffff;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background: var(--dark);
+    color: var(--white);
+    font-family: 'Rajdhani', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* TAUSTA */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(circle at 20% 20%, #00eaff22, transparent 35%),
+        radial-gradient(circle at 80% 80%, #a855f722, transparent 35%);
+    pointer-events: none;
+    z-index: -1;
+}
+
+/* NAVIGOINTI */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 22px 8%;
+    background: #080d1cdd;
+    border-bottom: 1px solid #00eaff44;
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    font-weight: 900;
+    color: var(--blue);
+    text-shadow: 0 0 20px var(--blue);
+}
+
+/* PÄÄVALIKKO */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 70px 20px;
+    text-align: center;
+}
+
+main {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: 24px 20px clamp(48px, 10vh, 100px);
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(40px, 8vw, 85px);
+    color: var(--blue);
+    text-shadow:
+        0 0 15px var(--blue),
+        0 0 40px var(--blue);
+    letter-spacing: clamp(1px, 0.5vw, 5px);
+}
+
+.subtitle {
+    color: #a5b4fc;
+    font-size: 22px;
+    margin: 20px 0 40px;
+}
+
+main > h1 {
+    align-self: center;
+    max-width: 1100px;
+    margin: clamp(72px, 12vh, 120px) 0 auto;
+    text-align: center;
+    line-height: 1.1;
+}
+
+#vastauslomake {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    width: min(100%, 650px);
+    margin: 0 auto;
+}
+
+#vastaus {
+    flex: 1;
+    min-width: 0;
+    padding: 16px 18px;
+    border: 1px solid #00eaff77;
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--white);
+    font: inherit;
+}
+
+#vastaus:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+#vastaus::placeholder {
+    color: #a5b4c6;
+}
+
+/* NAPIT */
+button {
+    padding: 16px 40px;
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    border: none;
+    border-radius: 10px;
+    color: #050713;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 0 20px #00eaff55;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.05);
+    box-shadow: 0 0 35px var(--blue);
+}
+
+/* KORTIT */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 25px;
+    margin-top: 60px;
+}
+
+.card {
+    background: linear-gradient(145deg, #151e35, #090e1e);
+    border: 1px solid #00eaff55;
+    padding: 35px 20px;
+    border-radius: 18px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    border-color: var(--purple);
+    box-shadow: 0 0 30px #a855f755;
+}
+
+.card h2 {
+    color: var(--blue);
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 15px;
+}
+
+/* PELIALUE */
+.game {
+    width: 100%;
+    min-height: 500px;
+    background: #080d1b;
+    border: 2px solid var(--blue);
+    border-radius: 18px;
+    box-shadow: 0 0 30px #00eaff33;
+    overflow: hidden;
+}
+
+/* LEADERBOARD */
+.leaderboard {
+    background: var(--panel);
+    border: 1px solid #a855f766;
+    border-radius: 15px;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+.leaderboard h2 {
+    color: var(--purple);
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 20px;
+}
+
+.leaderboard li {
+    list-style: none;
+    padding: 12px;
+    border-bottom: 1px solid #ffffff15;
+    font-size: 19px;
+}
+
+/* ANIMAATIO */
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.65;
+    }
+}
+
+.logo {
+    animation: pulse 2s infinite;
+}
+
+/* MOBIILI */
+@media (max-width: 600px) {
+    nav {
+        padding: 15px;
+    }
+
+    .container {
+        padding: 45px 15px;
+    }
+
+    #vastauslomake {
+        flex-direction: column;
+    }
+
+    #vastaus,
+    #vastauslomake button {
+        width: 100%;
+    }
+
+    .game {
+        min-height: 350px;
+    }
+}
