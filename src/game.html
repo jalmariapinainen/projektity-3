@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b18">
+  <title>Sanapeli</title>
+  <link rel="stylesheet" href="game.css">
+</head>
+<body>
+  <main class="game">
+    <header class="game-header">
+      <a class="game-brand" href="index.html" aria-label="Sanapeli, etusivu">
+        <span aria-hidden="true">✦</span>
+        sanapeli
+      </a>
+      <a class="home-link" href="index.html">
+        <span aria-hidden="true">←</span>
+        Etusivulle
+      </a>
+    </header>
+
+    <section class="flight-column" aria-label="Rakettimatkan ohjaamo">
+      <section class="flight-scene" id="flight-scene" data-stage="earth" aria-label="Rakettimatkan eteneminen">
+        <div class="scene-stars" aria-hidden="true"></div>
+        <div class="scene-atmosphere" aria-hidden="true"></div>
+        <div class="scene-space" aria-hidden="true"></div>
+        <div class="scene-clouds" aria-hidden="true">
+          <span class="cloud cloud-one"></span>
+          <span class="cloud cloud-two"></span>
+        </div>
+        <div class="scene-earth" aria-hidden="true"></div>
+        <div class="scene-moon" aria-hidden="true"></div>
+        <div class="scene-mars" aria-hidden="true"></div>
+        <span class="rocket" id="rocket" role="img" aria-label="Raketti">🚀</span>
+        <p class="flight-status" id="flight-status" aria-live="polite">Maan pinta</p>
+        <span class="scene-coordinates" aria-hidden="true">ORBITAL VIEW / 01</span>
+      </section>
+
+      <section class="flight-console" aria-label="Rakettimatkan vaiheet">
+        <div class="console-heading">
+          <span class="console-label">LENTOREITTI</span>
+          <span class="console-state"><span></span> JÄRJESTELMÄ VALMIS</span>
+        </div>
+        <ol class="flight-track">
+          <li class="flight-step" data-flight-step="earth" aria-current="step">
+            <span class="step-node">01</span>
+            <span class="step-label">Maa</span>
+          </li>
+          <li class="flight-step" data-flight-step="atmosphere">
+            <span class="step-node">02</span>
+            <span class="step-label">Ilmakehä</span>
+          </li>
+          <li class="flight-step" data-flight-step="space">
+            <span class="step-node">03</span>
+            <span class="step-label">Avaruus</span>
+          </li>
+          <li class="flight-step" data-flight-step="moon">
+            <span class="step-node">04</span>
+            <span class="step-label">Kuu</span>
+          </li>
+          <li class="flight-step" data-flight-step="mars">
+            <span class="step-node">05</span>
+            <span class="step-label">Mars</span>
+          </li>
+        </ol>
+        <p class="console-footnote">Harvinaiset vastaukset antavat lisää polttoainetta.</p>
+      </section>
+    </section>
+
+    <section class="play-panel" aria-label="Pelikierros">
+      <p class="eyebrow"><span aria-hidden="true">✦</span> VASTAUSMODUULI</p>
+      <h1>Vastaa mahdollisimman harvinainen vastaus</h1>
+      <p class="game-intro">Vastaukset pisteytetään paikallisesta tietokannasta. Harvinaisemmista vastauksista saat enemmän pisteitä.</p>
+
+      <p id="round" class="round-counter">Kysymys 1 / 12</p>
+      <h2 id="question">Ladataan kysymyksiä...</h2>
+
+      <div class="answer-row">
+        <input
+          id="answer"
+          type="text"
+          placeholder="Kirjoita vastauksesi..."
+          aria-label="Kirjoita vastauksesi"
+          maxlength="50"
+          disabled
+        >
+        <button id="submit" disabled>Lähetä vastaus</button>
+      </div>
+
+      <p id="feedback" class="feedback" aria-live="polite"></p>
+      <button id="suggestion" class="suggestion-button" type="button" hidden></button>
+
+      <div class="score-row">
+        <div class="score-summary">
+          <h3 id="score">Pisteet: 0</h3>
+          <p id="record-score" aria-live="polite">Ennätys: 0</p>
+        </div>
+        <button id="next" class="next-button" hidden>Seuraava kysymys</button>
+      </div>
+    </section>
+  </main>
+
+  <script src="game-data.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
