@@ -3,31 +3,161 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#070b18">
     <link rel="stylesheet" href="style.css">
-    <title>Harvinainen vastaus</title>
+    <title>Sanapeli – harvinainen vastaus</title>
 </head>
 <body>
-    <main>
-        <h1>Vastaa mahdollisimman harvinainen vastaus</h1>
-        <section id="kysymykset" aria-label="Kysymykset"></section>
-        <form id="vastauslomake">
-            <input id="vastaus" name="vastaus" type="text" placeholder="Kirjoita vastauksesi..." aria-label="Vastauksesi" required autofocus>
-            <button type="submit">Lähetä vastaus</button>
-        </form>
+    <main class="landing">
+        <header class="topbar">
+            <a class="brand" href="index.html" aria-label="Sanapeli, etusivu">
+                <span class="brand-mark" aria-hidden="true">✦</span>
+                <span>sanapeli</span>
+            </a>
+            <span class="top-note"><span aria-hidden="true"></span> paikallinen pelitietokanta</span>
+        </header>
+
+        <section class="hero" aria-labelledby="home-title">
+            <div class="hero-copy">
+                <p class="eyebrow"><span aria-hidden="true">✦</span> HARVINAISUUS ON VALTTIA</p>
+                <h1 id="home-title">Vastaa harvoin.<br><span>Lennä pitkälle.</span></h1>
+                <p class="subtitle">Kirjoita mieleesi tuleva sana. Harvinaisemmista vastauksista saat enemmän pisteitä ja nostat rakettisi avaruuteen.</p>
+                <a class="button-link" href="game.html">
+                    <span>Aloita peli</span>
+                    <span class="button-arrow" aria-hidden="true">↗</span>
+                </a>
+                <p class="home-hint"><span aria-hidden="true">◉</span> Keksi. Vastaa. Kerää pisteitä.</p>
+            </div>
+
+            <div class="space-art" role="img" aria-label="Yksityiskohtainen maapallo ja raketti avaruudessa">
+                <div class="orbit orbit-one"></div>
+                <div class="orbit orbit-two"></div>
+                <svg class="art-earth" viewBox="0 0 400 400" aria-hidden="true">
+                    <defs>
+                        <radialGradient id="ocean" cx="30%" cy="27%" r="78%">
+                            <stop offset="0" stop-color="#6ce2ff"/>
+                            <stop offset=".24" stop-color="#248bd4"/>
+                            <stop offset=".62" stop-color="#0b559f"/>
+                            <stop offset="1" stop-color="#071831"/>
+                        </radialGradient>
+                        <radialGradient id="daylight" cx="30%" cy="24%" r="76%">
+                            <stop offset="0" stop-color="#fff" stop-opacity=".42"/>
+                            <stop offset=".35" stop-color="#d8f6ff" stop-opacity=".12"/>
+                            <stop offset="1" stop-color="#93baff" stop-opacity="0"/>
+                        </radialGradient>
+                        <linearGradient id="land" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#d8dc9c"/>
+                            <stop offset=".36" stop-color="#75b785"/>
+                            <stop offset=".72" stop-color="#398c76"/>
+                            <stop offset="1" stop-color="#28645f"/>
+                        </linearGradient>
+                        <linearGradient id="night" x1="0" y1="0" x2="1" y2=".45">
+                            <stop offset="0" stop-color="#020817" stop-opacity="0"/>
+                            <stop offset=".48" stop-color="#020817" stop-opacity=".03"/>
+                            <stop offset="1" stop-color="#020817" stop-opacity=".8"/>
+                        </linearGradient>
+                        <linearGradient id="atmosphere" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0" stop-color="#c5f6ff"/>
+                            <stop offset=".42" stop-color="#4de2ff"/>
+                            <stop offset="1" stop-color="#617bff"/>
+                        </linearGradient>
+                        <filter id="atmosphereGlow" x="-25%" y="-25%" width="150%" height="150%">
+                            <feGaussianBlur stdDeviation="5"/>
+                        </filter>
+                        <filter id="cloudSoftness" x="-10%" y="-10%" width="120%" height="120%">
+                            <feGaussianBlur stdDeviation="1.5"/>
+                        </filter>
+                        <clipPath id="earthClip">
+                            <circle cx="200" cy="200" r="164"/>
+                        </clipPath>
+                    </defs>
+
+                    <circle cx="200" cy="200" r="171" fill="none" stroke="#55cfff" stroke-opacity=".46" stroke-width="8" filter="url(#atmosphereGlow)"/>
+                    <circle cx="200" cy="200" r="168" fill="url(#ocean)" stroke="url(#atmosphere)" stroke-width="2.5"/>
+
+                    <g clip-path="url(#earthClip)">
+                        <circle cx="200" cy="200" r="164" fill="url(#ocean)"/>
+
+                        <g fill="url(#land)" stroke="#d3e6bb" stroke-opacity=".42" stroke-width="1.5" stroke-linejoin="round">
+                            <path d="M58 119 67 104 82 96 98 91 111 82 128 87 139 92 151 91 163 101 177 107 181 119 174 130 164 135 159 148 148 155 141 167 130 172 124 164 117 156 105 151 98 143 87 140 82 130 70 129Z"/>
+                            <path d="M151 72 161 65 176 68 188 76 185 88 177 98 163 95 155 86Z"/>
+                            <path d="M133 158 143 162 150 172 157 183 165 191 160 198 152 191 145 181 138 176Z"/>
+                            <path d="M155 188 166 190 176 199 183 211 181 224 176 236 173 250 167 264 160 279 153 293 147 281 146 265 140 252 137 237 139 225 135 212 140 201 147 194Z"/>
+                            <path d="M178 111 188 103 202 101 211 106 220 102 230 106 239 101 250 106 261 102 271 108 281 108 292 115 304 118 316 127 311 137 300 141 292 150 281 151 275 159 265 157 259 167 249 164 241 155 232 153 224 145 215 150 207 143 197 141 191 133 182 128Z"/>
+                            <path d="M195 151 205 148 215 152 224 158 231 168 238 177 235 188 229 199 226 210 219 221 214 235 207 247 200 239 196 226 191 215 186 202 184 190 188 178 188 166Z"/>
+                            <path d="M234 158 244 159 252 166 260 170 266 179 263 190 258 198 252 190 247 181 240 175Z"/>
+                            <path d="M280 229 291 224 302 226 312 232 320 241 316 251 306 258 294 257 284 251 278 240Z"/>
+                            <path d="M319 162 323 166 321 172 317 169Z"/>
+                            <path d="M270 263 274 268 272 278 268 273Z"/>
+                            <path d="M73 292 94 286 118 289 140 294 164 296 188 292 211 297 235 293 258 291 282 295 307 289 329 296 345 307 339 320 316 327 292 324 268 329 245 324 221 330 197 326 172 331 147 326 122 329 100 322 82 314Z"/>
+                        </g>
+
+                        <g fill="#e1c98b" opacity=".48">
+                            <path d="M91 115 105 104 122 108 130 120 122 132 108 135 99 128Z"/>
+                            <path d="M211 163 222 164 229 173 224 183 219 191 212 187 207 177Z"/>
+                            <path d="M241 166 250 168 255 176 251 183 245 179Z"/>
+                        </g>
+
+                        <g fill="none" stroke="#e4edbd" stroke-opacity=".42" stroke-width="1.2">
+                            <path d="M77 119 92 111 107 114 119 123 135 121 150 129"/>
+                            <path d="M94 139 108 132 119 140 132 144 142 137"/>
+                            <path d="M145 206 156 213 161 226 157 240 163 252"/>
+                            <path d="M197 117 209 121 216 131 231 133 242 126 255 132"/>
+                            <path d="M203 157 214 166 216 178 224 187 217 198"/>
+                            <path d="M212 198 204 208 210 219 203 232"/>
+                            <path d="M278 239 291 236 301 243 311 242"/>
+                        </g>
+
+                        <rect x="36" y="36" width="328" height="328" fill="url(#daylight)"/>
+                        <rect x="36" y="36" width="328" height="328" fill="url(#night)"/>
+
+                        <g fill="#ffe5a0" filter="url(#cloudSoftness)">
+                            <circle cx="244" cy="127" r="1.5"/>
+                            <circle cx="250" cy="129" r="1"/>
+                            <circle cx="257" cy="133" r="1.2"/>
+                            <circle cx="263" cy="131" r="1"/>
+                            <circle cx="237" cy="137" r="1"/>
+                            <circle cx="229" cy="134" r="1"/>
+                            <circle cx="265" cy="147" r="1.2"/>
+                            <circle cx="273" cy="150" r="1"/>
+                            <circle cx="258" cy="156" r="1"/>
+                            <circle cx="229" cy="163" r="1"/>
+                            <circle cx="221" cy="168" r="1"/>
+                            <circle cx="236" cy="172" r="1"/>
+                            <circle cx="246" cy="180" r="1"/>
+                            <circle cx="291" cy="146" r="1.2"/>
+                            <circle cx="300" cy="150" r="1"/>
+                            <circle cx="280" cy="140" r="1"/>
+                        </g>
+
+                        <g fill="none" stroke="#ffffff" stroke-linecap="round" filter="url(#cloudSoftness)">
+                            <path d="M49 140C79 126 103 139 128 129S176 119 202 131" stroke-opacity=".32" stroke-width="7"/>
+                            <path d="M101 174C128 160 148 171 170 163S212 153 234 164" stroke-opacity=".22" stroke-width="5"/>
+                            <path d="M191 105C213 96 236 106 253 99S291 100 315 112" stroke-opacity=".3" stroke-width="6"/>
+                            <path d="M222 205C247 194 268 205 286 198S322 197 342 208" stroke-opacity=".25" stroke-width="5"/>
+                            <path d="M74 247C95 237 116 245 133 238" stroke-opacity=".18" stroke-width="4"/>
+                            <path d="M148 273C175 262 192 271 214 262S251 260 272 269" stroke-opacity=".2" stroke-width="5"/>
+                        </g>
+
+                        <ellipse cx="153" cy="133" rx="88" ry="56" fill="url(#daylight)"/>
+                    </g>
+
+                    <circle cx="200" cy="200" r="165.5" fill="none" stroke="#bcefff" stroke-opacity=".75" stroke-width="1"/>
+                </svg>
+                <div class="art-moon"></div>
+                <span class="art-rocket">🚀</span>
+                <span class="art-star art-star-one">✦</span>
+                <span class="art-star art-star-two">✧</span>
+                <span class="art-star art-star-three">✦</span>
+                <span class="art-caption">KOHTI AVARUUTTA</span>
+            </div>
+        </section>
+
+        <footer class="bottom-note">
+            <span>01</span>
+            <span class="footer-line"></span>
+            <span>Yksi vastaus voi viedä pitkälle</span>
+        </footer>
     </main>
-    <script>
-        const lomake = document.getElementById("vastauslomake");
-        const kentta = document.getElementById("vastaus");
-
-        lomake.addEventListener("submit", (tapahtuma) => {
-            tapahtuma.preventDefault();
-            if (!kentta.value.trim()) {
-                return;
-            }
-
-            kentta.value = "";
-            kentta.focus();
-        });
-    </script>
 </body>
 </html>
