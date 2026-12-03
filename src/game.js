@@ -2,14 +2,17 @@ const questionBank = window.GAME_QUESTION_BANK;
 const answersPerQuestion = window.GAME_ANSWERS_PER_QUESTION;
 const roundsPerGame = 12;
 const flightMilestones = {
-  atmosphere: 150,
-  space: 300,
-  moon: 500,
-  mars: 800
+  atmosphere: 235,
+  space: 469,
+  moon: 781,
+  mars: 1250
 };
 let questions = [];
 let currentQuestion = 0;
 let totalScore = 0;
+let highScore = 0;
+let highScoreAvailable = true;
+const highScoreStorageKey = "sanapeli-high-score";
 
 const questionEl = document.getElementById("question");
 const roundEl = document.getElementById("round");
@@ -17,6 +20,7 @@ const answerEl = document.getElementById("answer");
 const feedbackEl = document.getElementById("feedback");
 const suggestionBtn = document.getElementById("suggestion");
 const scoreEl = document.getElementById("score");
+const recordScoreEl = document.getElementById("record-score");
 const submitBtn = document.getElementById("submit");
 const nextBtn = document.getElementById("next");
 const flightSceneEl = document.getElementById("flight-scene");
@@ -26,20 +30,24 @@ const flightSteps = [...document.querySelectorAll(".flight-step")];
 const flightStages = ["earth", "atmosphere", "space", "moon", "mars"];
 
 function validateQuestionBank(bank) {
-  if (!Array.isArray(bank) || bank.length !== 36) {
-    throw new Error("Kysymystietokannassa pitää olla 36 kysymystä.");
+  if (!Array.isArray(bank) || bank.length !== 56) {
+    throw new Error("Kysymystietokannassa pitää olla 56 kysymystä.");
   }
 
   const categoryCounts = new Map();
   for (const entry of bank) {
     if (typeof entry.question !== "string" || !entry.question.trim() ||
         typeof entry.category !== "string" || !entry.category.trim() ||
-        !Array.isArray(entry.answers) || entry.answers.length !== answersPerQuestion) {
+        !Array.isArray(entry.answers) || entry.answers.length !== answersPerQuestion ||
+        entry.answers.some((answer, index) =>
+          !answer || typeof answer.text !== "string" || !answer.text.trim() ||
+          answer.score !== index + 1
+        )) {
       throw new Error(`Jokaisella kysymyksellä pitää olla ${answersPerQuestion} tietokantavastausta.`);
     }
 
     categoryCounts.set(entry.category, (categoryCounts.get(entry.category) || 0) + 1);
-    const normalizedAnswers = entry.answers.map(normalizeAnswer);
+    const normalizedAnswers = entry.answers.map((answer) => normalizeAnswer(answer.text));
     if (normalizedAnswers.some((answer) => !answer) ||
         new Set(normalizedAnswers).size !== answersPerQuestion) {
       throw new Error("Kysymyksen vastauslistassa on tyhjiä tai toistuvia vastauksia.");
@@ -47,8 +55,8 @@ function validateQuestionBank(bank) {
   }
 
   if (categoryCounts.size !== roundsPerGame ||
-      [...categoryCounts.values()].some((count) => count !== 3)) {
-    throw new Error("Kysymykset pitää jakaa kahteentoista kolmen kysymyksen aiheeseen.");
+      [...categoryCounts.values()].some((count) => count < 4 || count > 5)) {
+    throw new Error("Kysymykset pitää jakaa kahteentoista neljän tai viiden kysymyksen aiheeseen.");
   }
 }
 
@@ -149,6 +157,36 @@ function showQuestion() {
   suggestionBtn.textContent = "";
 }
 
+function loadHighScore() {
+  try {
+    const savedScore = window.localStorage.getItem(highScoreStorageKey);
+    if (savedScore === null) {
+      return 0;
+    }
+
+    if (!/^\d+$/.test(savedScore)) {
+      throw new Error("Tallennettu ennätyspistemäärä ei kelpaa.");
+    }
+
+    const parsedScore = Number(savedScore);
+    if (!Number.isSafeInteger(parsedScore)) {
+      throw new Error("Tallennettu ennätyspistemäärä ei kelpaa.");
+    }
+
+    return parsedScore;
+  } catch (error) {
+    highScoreAvailable = false;
+    console.error("Ennätyspisteiden lataus epäonnistui.", error);
+    return 0;
+  }
+}
+
+function updateHighScoreDisplay() {
+  recordScoreEl.textContent = highScoreAvailable
+    ? `Ennätys: ${highScore}`
+    : "Ennätys: ei saatavilla";
+}
+
 function rarityForScore(score) {
   const scoreRatio = score / answersPerQuestion;
   if (scoreRatio >= 0.81) return "erittäin harvinainen";
@@ -196,12 +234,12 @@ function editDistance(left, right) {
 
 function scoreAnswer(entry, answer) {
   const normalizedAnswer = normalizeAnswer(answer);
-  const answerIndex = entry.answers.findIndex(
-    (knownAnswer) => normalizeAnswer(knownAnswer) === normalizedAnswer
+  const knownAnswer = entry.answers.find(
+    (knownAnswer) => normalizeAnswer(knownAnswer.text) === normalizedAnswer
   );
 
-  if (answerIndex !== -1) {
-    const score = answerIndex + 1;
+  if (knownAnswer) {
+    const score = knownAnswer.score;
     return {
       matched: true,
       score,
@@ -214,10 +252,10 @@ function scoreAnswer(entry, answer) {
   for (const knownAnswer of entry.answers) {
     const distance = editDistance(
       normalizedAnswer,
-      normalizeAnswer(knownAnswer)
+      normalizeAnswer(knownAnswer.text)
     );
     if (distance < nearestDistance) {
-      nearestAnswer = knownAnswer;
+      nearestAnswer = knownAnswer.text;
       nearestDistance = distance;
     }
   }
@@ -233,6 +271,8 @@ function scoreAnswer(entry, answer) {
 }
 
 try {
+  highScore = loadHighScore();
+  updateHighScoreDisplay();
   validateQuestionBank(questionBank);
   questions = chooseQuestions(questionBank);
   updateFlightProgress();
@@ -305,6 +345,19 @@ nextBtn.addEventListener("click", () => {
     questionEl.textContent = "Peli päättyi!";
     roundEl.textContent = `Kaikki ${roundsPerGame} kysymystä suoritettu!`;
     feedbackEl.textContent = `Loppupisteesi: ${totalScore}`;
+    if (totalScore > highScore) {
+      try {
+        window.localStorage.setItem(highScoreStorageKey, String(totalScore));
+        highScore = totalScore;
+        highScoreAvailable = true;
+        feedbackEl.textContent += " Uusi ennätys!";
+      } catch (error) {
+        highScoreAvailable = false;
+        feedbackEl.textContent += " Ennätyksen tallennus epäonnistui.";
+        console.error("Ennätyspisteiden tallennus epäonnistui.", error);
+      }
+    }
+    updateHighScoreDisplay();
     answerEl.hidden = true;
     submitBtn.hidden = true;
     nextBtn.hidden = true;
